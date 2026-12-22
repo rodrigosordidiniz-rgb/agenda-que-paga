@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Clube Mensal: calculadora de pacotes e assinatura</title>
+<style>
+:root{--bg:#FBF7F4;--ink:#2B1B2E;--soft:#6B5A6E;--line:#E7DDD6;--accent:#D9544A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--soft);font-size:14px;margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 4px}
+.hint{color:var(--soft);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+input{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.res{background:var(--ink);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+.big{font-size:30px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:520px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:rgba(255,255,255,.08);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:18px}.kpi span{font-size:12px;opacity:.8}
+.msg{background:#F7F2EE;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:14px}
+.btn{border:0;background:var(--accent);color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;cursor:pointer;margin-top:8px}
+ol li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Clube Mensal</h1>
+<p class="lead">Transforme clientes que vêm todo mês em receita garantida. A calculadora monta o valor do pacote, mostra quanto você deixa de ganhar com o desconto e quantas assinantes pagam suas contas fixas.</p>
+
+<div class="card">
+  <h2>Monte o pacote</h2>
+  <p class="hint">Exemplo: manutenção do gel a cada 15 dias, ou pé e mão toda semana.</p>
+  <div class="grid">
+    <div><label>Nome do pacote</label><input id="nome" value="Clube Mãos Sempre Lindas"></div>
+    <div><label>Preço avulso de cada atendimento (R$)</label><input id="avulso" type="number" inputmode="decimal" value="60"></div>
+    <div><label>Atendimentos por mês no pacote</label><input id="qtd" type="number" inputmode="numeric" value="4"></div>
+    <div><label>Desconto do pacote (%)</label><input id="desc" type="number" inputmode="decimal" value="10"></div>
+    <div><label>Seus custos fixos por mês (R$, da calculadora principal)</label><input id="fixos" type="number" inputmode="decimal" value="1570"></div>
+    <div><label>Material por atendimento (R$)</label><input id="mat" type="number" inputmode="decimal" value="8"></div>
+  </div>
+</div>
+
+<div class="res">
+  <div style="opacity:.8;font-size:14px">Mensalidade sugerida</div>
+  <div class="big" id="mensal">R$ 0,00</div>
+  <div class="kpis">
+    <div class="kpi"><b id="porAt">R$ 0</b><span>por atendimento no pacote</span></div>
+    <div class="kpi"><b id="margem">R$ 0</b><span>sobra por assinante depois do material</span></div>
+    <div class="kpi"><b id="assin">0</b><span>assinantes pagam seus custos fixos</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Regras que protegem você</h2>
+  <ol>
+    <li><b>Pagamento adiantado, todo mês.</b> Pix no começo do mês ou cobrança recorrente no cartão. Atendimento só depois do pagamento.</li>
+    <li><b>Atendimento não usado não acumula.</b> Pode ser remarcado dentro do mesmo mês. Deixe isso escrito antes da adesão.</li>
+    <li><b>Horário fixo.</b> Assinante tem dia e hora reservados. Isso enche a sua agenda com antecedência e reduz falta.</li>
+    <li><b>Desconto pequeno.</b> Entre 5% e 15% já é atrativo. A vantagem principal para a cliente é o horário garantido, não o preço.</li>
+    <li><b>Cancelamento simples.</b> Avise que pode cancelar com 30 dias de antecedência. Cliente que sabe que pode sair entra com mais facilidade.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Mensagem para oferecer às suas clientes fiéis</h2>
+  <div class="msg" id="msg"></div>
+  <button class="btn" id="copiar">Copiar mensagem</button>
+</div>
+
+<div class="card">
+  <h2>Pacotes que costumam funcionar em unhas</h2>
+  <ul>
+    <li><b>Manutenção do alongamento:</b> 2 manutenções por mês com horário fixo.</li>
+    <li><b>Pé e mão semanal:</b> 4 atendimentos por mês, sempre no mesmo dia da semana.</li>
+    <li><b>Mão quinzenal + pé mensal:</b> para quem quer o pé feito sem pagar toda semana.</li>
+    <li><b>Pacote noiva ou formatura:</b> teste, atendimento do dia e manutenção depois, pago de uma vez.</li>
+  </ul>
+</div>
+<p class="hint">Os valores são estimativas a partir dos números que você informa e não substituem orientação contábil.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:0};
+const brl=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function calc(){
+  const avulso=n('avulso'),qtd=n('qtd'),desc=n('desc')/100,fixos=n('fixos'),mat=n('mat');
+  const mensal=avulso*qtd*(1-desc);
+  const porAt=qtd>0?mensal/qtd:0;
+  const sobra=mensal-mat*qtd;
+  $('mensal').textContent=brl(mensal);
+  $('porAt').textContent=brl(porAt);
+  $('margem').textContent=brl(sobra);
+  $('assin').textContent=sobra>0?Math.ceil(fixos/sobra):'-';
+  $('msg').textContent=`Oi, [Nome]! Como você vem sempre, pensei numa coisa só pra clientes de casa: o ${$('nome').value}.
+São ${qtd} atendimentos por mês, com seu horário fixo reservado, por ${brl(mensal)} no mês (avulso sairia ${brl(avulso*qtd)}).
+Você não precisa mais ficar procurando horário, e eu consigo me organizar melhor.
+Quer que eu te explique como funciona?`;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+$('copiar').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('msg').textContent).then(()=>{$('copiar').textContent='Copiada';setTimeout(()=>$('copiar').textContent='Copiar mensagem',1500)})};
+calc();
+</script>
+</body>
+</html>
