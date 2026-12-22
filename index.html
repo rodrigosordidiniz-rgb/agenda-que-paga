@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda que Paga</title>
+<meta name="claude:search" content="Página de vendas do kit Agenda que Paga para manicures e nail designers. Mostra a oferta, o que vem no kit, uma prévia da calculadora de preço e das mensagens de WhatsApp, garantia e perguntas frequentes. Visual em ameixa escuro, branco e coral, com um celular mostrando o cálculo do preço.">
+<meta name="description" content="Descubra em 5 minutos se o seu preço cobre suas contas, quanto as faltas te custam e quanto dinheiro está parado nas clientes sumidas. Calculadora, planilha e 52 mensagens prontas de WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- PIXEL DA META: colar aqui o código do pixel quando a conta de anúncios estiver ligada (fora do preview do Claude, que bloqueia scripts externos). -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#1B1020);--plum:#2B1B2E;--ink:light-dark(#2B1B2E,#F4ECF2);--soft:light-dark(#6B5A6E,#C9B8C6);--line:light-dark(#EDE4DE,#3A2A3D);--card:light-dark(#FBF7F4,#251829);--coral:#E0584C;--coral-d:#C4453A;--mint:light-dark(#E3F1E8,#1F3326);--mint-ink:light-dark(#2F6B48,#9FD8B4);--rose:light-dark(#FBE6E2,#3B1F22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:20px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 14px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--coral);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:18px 28px;border-radius:14px;min-height:56px;box-shadow:0 8px 24px rgba(224,88,76,.28)}
+.cta:hover{background:var(--coral-d)}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.micro{font-size:14px;color:inherit;opacity:.8;margin-top:10px}
+/* hero */
+.hero{background:var(--plum);color:#fff;padding:28px 0 64px}
+.brand{font-weight:800;font-size:18px;margin-bottom:36px;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:26px;border-radius:8px;background:var(--coral);display:inline-block}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);gap:36px}}
+.hero .lead{font-size:20px;opacity:.9;margin:18px 0 26px;max-width:560px}
+.hero .who{display:inline-block;background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:18px}
+/* phone */
+.phone{max-width:340px;margin:0 auto;background:#fff;color:#2B1B2E;border-radius:36px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);border:8px solid #120A14}
+.scr{background:#FBF7F4;border-radius:24px;padding:18px 14px}
+.scr .t{font-size:13px;color:#6B5A6E;margin-bottom:2px}
+.scr .v{font-size:30px;font-weight:800}
+.line{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #EDE4DE;font-size:14px}
+.line b{white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;margin-top:4px}
+.bad{background:#FBE6E2;color:#C4453A}.ok{background:#E3F1E8;color:#2F6B48}.mid{background:#FBF0DC;color:#8A5A12}
+.ex{font-size:12px;color:#6B5A6E;text-align:center;margin-top:10px}
+/* sections */
+section{padding:72px 0}
+.alt{background:var(--card)}
+.narrow{max-width:760px}
+.leaks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:860px){.leaks{grid-template-columns:minmax(0,1fr)}}
+.leak{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.leak .n{font-size:40px;font-weight:800;color:var(--coral);line-height:1}
+.leak .k{font-size:14px;color:var(--soft);margin:6px 0 12px}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}}
+.item{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg)}
+.item .tag{font-size:13px;font-weight:600;color:var(--coral);margin-bottom:6px}
+.item ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:20px 0 0;border-top:3px solid var(--coral)}
+.step b{display:block;font-size:19px;margin-bottom:6px}
+.chat{max-width:520px;background:light-dark(#E9E3DC,#2C2030);border-radius:18px;padding:18px;margin:22px 0}
+.bub{background:light-dark(#DCF8C6,#1F3A2A);color:var(--ink);border-radius:12px 12px 2px 12px;padding:11px 13px;margin:0 0 10px auto;max-width:88%;font-size:15px;white-space:pre-line}
+.bub.in{background:var(--bg);border-radius:12px 12px 12px 2px;margin:0 auto 10px 0}
+.lbl{font-size:12px;color:var(--soft);margin:0 0 4px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
+.fit div{border-radius:18px;padding:22px}
+.yes{background:var(--mint)}.no{background:var(--rose)}
+.fit ul{margin:0;padding-left:18px}
+.fit li{margin-bottom:6px}
+.offer{background:var(--plum);color:#fff}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.price{grid-template-columns:minmax(0,1fr)}}
+.box{background:#fff;color:#2B1B2E;border-radius:22px;padding:28px}
+.box li{margin-bottom:8px}
+.big{font-size:56px;font-weight:800;line-height:1}
+.guar{display:flex;gap:18px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:8px}
+.seal{flex:none;width:74px;height:74px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:800;text-align:center;font-size:13px;line-height:1.1}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+summary::after{content:"+";font-size:24px;color:var(--coral)}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{background:var(--plum);color:#fff;padding:36px 0;font-size:14px}
+footer a{margin-right:16px;opacity:.85}
+footer p{opacity:.7;margin-top:14px}
+.test{background:var(--coral);color:#fff}
+.test h2{color:#fff}
+.tbox{background:#fff;color:#2B1B2E;border-radius:20px;padding:22px;margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:700px){.tbox{grid-template-columns:minmax(0,1fr)}}
+.tgrid{display:grid;gap:12px}
+.tgrid label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.tgrid input{font:inherit;font-size:18px;padding:12px;border:2px solid #EDE4DE;border-radius:12px;min-height:48px;width:100%}
+.tgrid input:focus-visible{outline:3px solid var(--plum);border-color:var(--plum)}
+.tout{background:#FBF7F4;border-radius:16px;padding:20px;text-align:center}
+.tout span{display:block;font-size:14px;color:#6B5A6E}
+.tout b{display:block;font-size:44px;font-weight:800;color:#C4453A;line-height:1.1;margin:6px 0}
+.tout small{font-size:14px;color:#6B5A6E}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rcard{background:var(--plum);color:#fff;border-radius:24px;padding:28px}
+.rl{font-size:14px;opacity:.8;margin-bottom:10px}
+.rrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:17px}
+.rbig{font-size:72px;font-weight:800;color:var(--coral);line-height:1;margin-top:18px}
+.rsub{opacity:.9}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--plum);padding:10px 16px;display:none;z-index:10}
+.sticky .cta{width:100%;padding:14px;font-size:17px;min-height:50px}
+@media(max-width:760px){.sticky.show{display:block}body{padding-bottom:72px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><i></i>Agenda que Paga</div>
+    <div class="hgrid">
+      <div>
+        <div class="who">Para manicures e nail designers</div>
+        <h1>Agenda cheia e dinheiro curto? Talvez você esteja pagando para trabalhar.</h1>
+        <p class="lead">Em 5 minutos você descobre se o seu preço cobre suas contas, quanto as faltas te custam e quanto dinheiro está parado nas clientes sumidas. E recebe as mensagens prontas de WhatsApp para resolver cada um.</p>
+        <a class="cta" href="#comprar" data-checkout>Quero o kit por R$ 37</a>
+        <div class="micro">Acesso imediato no e-mail. Funciona no celular. Garantia de 7 dias.</div>
+      </div>
+      <div>
+        <div class="phone" aria-label="Exemplo da calculadora no celular">
+          <div class="scr">
+            <div class="t">Cada hora de atendimento precisa render</div>
+            <div class="v">R$ 42,57</div>
+            <div class="line"><span>Pé e mão<br><span class="badge bad">Perde R$ 19 por cliente</span></span><b>R$ 55 → R$ 74</b></div>
+            <div class="line"><span>Alongamento em gel<br><span class="badge mid">Paga as contas, sem lucro</span></span><b>R$ 150 → R$ 160</b></div>
+            <div class="line"><span>Faltas no mês<br><span class="badge bad">3 por semana</span></span><b>R$ 909</b></div>
+            <div class="line" style="border:0"><span>Clientes sumidas<br><span class="badge ok">8 de volta</span></span><b>R$ 4.480/ano</b></div>
+          </div>
+          <div class="ex">Números de exemplo. A calculadora usa os seus.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="narrow">
+      <h2>O dinheiro não some. Ele escapa por três buracos.</h2>
+      <p>Você trabalha o dia inteiro, a agenda parece cheia, mas no fim do mês a conta não fecha. Quase sempre o motivo está em um destes três lugares, e nenhum deles aparece no extrato.</p>
+    </div>
+    <div class="leaks">
+      <div class="leak"><div class="n">1</div><h3>Preço no chute</h3><div class="k">Copiado da concorrência ou parado há anos</div><p>Se o preço não cobre o aluguel, o material, a taxa da maquininha e o seu salário, cada cliente a mais aumenta o prejuízo, não o lucro.</p></div>
+      <div class="leak"><div class="n">2</div><h3>Faltas</h3><div class="k">Horário reservado que ninguém paga</div><p>Três faltas por semana num serviço de R$ 70 somam mais de R$ 900 por mês. Dinheiro que você não vê sair porque ele nunca entrou.</p></div>
+      <div class="leak"><div class="n">3</div><h3>Clientes sumidas</h3><div class="k">Gente que já gostou do seu trabalho</div><p>A maioria não foi embora brava. Esqueceu, apertou o orçamento ou achou que você estava sem horário. Ninguém chamou de volta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>O que vem no kit</h2>
+      <p>Não é um e-book para ler e esquecer. São ferramentas para usar hoje, com os seus números e no seu WhatsApp.</p>
+    </div>
+    <div class="kit">
+      <div class="item"><div class="tag">Ferramenta</div><h3>Calculadora Agenda que Paga</h3><p>Abre no navegador do celular, sem instalar nada. Você coloca seus custos e seu tempo, e ela mostra:</p><ul><li>o custo real da sua hora</li><li>o preço mínimo e o sugerido de cada serviço</li><li>quantas clientes você pode perder num reajuste e ainda ganhar o mesmo</li><li>quanto as faltas e as clientes sumidas custam por mês</li><li>o total que escapa do seu caixa todo mês</li></ul></div>
+      <div class="item"><div class="tag">Planilha</div><h3>Planilha com Radar de Sumidas</h3><p>Para Excel ou Google Planilhas. Além dos preços, tem duas abas que trabalham por você:</p><ul><li>Radar de Sumidas: avisa quem está há 30, 45 ou 90 dias sem voltar</li><li>Faltas do Mês: mostra quanto saiu pela porta</li></ul></div>
+      <div class="item"><div class="tag">Guia</div><h3>52 mensagens que agendam</h3><p>Mensagens prontas para copiar e colar, escritas como conversa e não como propaganda:</p><ul><li>confirmação que diminui falta</li><li>como responder quem falta sem brigar</li><li>roteiro para trazer sumidas de volta</li><li>como aumentar o preço sem perder cliente</li></ul></div>
+      <div class="item"><div class="tag">Modelo</div><h3>Política de agendamento e sinal</h3><p>O texto pronto com as regras de confirmação, atraso, remarcação e sinal pelo Pix, e as mensagens para pedir o sinal com educação.</p><ul><li>pronto para fixar no seu WhatsApp Business</li><li>com orientações de quanto cobrar de sinal</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="test" id="teste">
+  <div class="wrap narrow">
+    <h2>Faça o teste das faltas em 10 segundos</h2>
+    <p>Sem cadastro, sem e-mail. Só dois números.</p>
+    <div class="tbox">
+      <div class="tgrid">
+        <label for="tf">Faltas por semana<input id="tf" type="number" inputmode="numeric" min="0" value="2"></label>
+        <label for="tv">Valor médio do atendimento (R$)<input id="tv" type="number" inputmode="decimal" min="0" value="60"></label>
+      </div>
+      <div class="tout"><span>Saem do seu caixa por mês</span><b id="tres">R$ 520</b><small id="tano">R$ 6.235 em um ano</small></div>
+    </div>
+    <p class="micro" style="color:var(--soft)">A conta usa 4,33 semanas por mês. A calculadora do kit faz o mesmo com o preço e com as clientes sumidas.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="rgrid">
+      <div>
+        <h2>O número que tira o medo de aumentar o preço</h2>
+        <p>Quase toda manicure sabe que cobra pouco. O que trava é o medo de perder cliente. A calculadora responde a pergunta que ninguém faz: <b>quantas clientes eu posso perder e ainda ganhar o mesmo?</b></p>
+        <p>No exemplo ao lado, quem sobe o pé e mão de R$ 55 para R$ 88 pode perder 16 de 40 atendimentos no mês e continuar com o mesmo dinheiro, trabalhando 24 horas a menos. Se ninguém sair, são R$ 1.280 a mais por mês.</p>
+        <p style="color:var(--soft);font-size:15px">Exemplo com material de R$ 8 e taxa de 3%. A calculadora usa os seus números, e o guia traz as mensagens para avisar o reajuste com calma.</p>
+      </div>
+      <div class="rcard">
+        <div class="rl">Reajuste sem medo</div>
+        <div class="rrow"><span>Pé e mão hoje</span><b>R$ 55</b></div>
+        <div class="rrow"><span>Preço novo</span><b>R$ 88</b></div>
+        <div class="rbig">41%</div>
+        <div class="rsub">das clientes podem sair e você ainda ganha o mesmo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="step"><b>Faça as contas</b>Abra a calculadora e coloque seus custos, seus serviços e seu tempo. Leva uns 5 minutos.</div>
+      <div class="step"><b>Veja onde está o furo</b>A calculadora mostra quais serviços estão abaixo do mínimo e quanto você perde com faltas e sumidas.</div>
+      <div class="step"><b>Mande as mensagens</b>Use as mensagens certas para cada situação. A rotina de 15 minutos por dia do guia diz o que mandar e quando.</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Uma amostra das mensagens</h2>
+      <p>Repare que nenhuma parece disparo em massa. É assim que as 52 foram escritas.</p>
+      <div class="chat">
+        <div class="lbl">Confirmação no dia anterior</div>
+        <div class="bub">Oi, Ana! Amanhã é dia de unha 💅
+Seu horário é às 14h. Me responde com SIM pra eu confirmar, ou me avisa se precisar trocar que eu vejo outro horário pra você.</div>
+        <div class="bub in">SIM! Tô lá 😘</div>
+        <div class="lbl" style="margin-top:14px">Cliente sumida há 45 dias</div>
+        <div class="bub">Oi, Carla! Tava olhando minha agenda e senti sua falta por aqui 🥰 Tá tudo bem com você?</div>
+      </div>
+      <p class="micro" style="color:var(--soft)">Conversa ilustrativa.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Para quem é</h2>
+    <div class="fit">
+      <div class="yes"><h3>É para você se</h3><ul><li>atende sozinha ou com uma ou duas pessoas</li><li>nunca fez a conta do preço com calma</li><li>sofre com falta e desmarcação em cima da hora</li><li>tem uma lista de clientes que sumiram e não sabe como chamar</li><li>quer aumentar o preço mas tem medo de perder cliente</li></ul></div>
+      <div class="no"><h3>Não é para você se</h3><ul><li>procura um curso de técnica de unhas (aqui é sobre o negócio)</li><li>quer uma fórmula para ficar rica rápido</li><li>já tem um sistema de gestão completo e usa todo dia</li></ul></div>
+    </div>
+    <p style="margin-top:18px;color:var(--soft)">Trabalha com cílios, sobrancelha ou cabelo? A calculadora e a planilha servem para qualquer serviço. As mensagens foram escritas para unhas, mas mudar o nome do serviço é tudo que precisa.</p>
+  </div>
+</section>
+
+<section class="offer" id="comprar">
+  <div class="wrap">
+    <div class="price">
+      <div>
+        <h2>Menos do que um atendimento perdido</h2>
+        <p style="opacity:.9">Uma única falta de uma cliente de pé e mão já custa mais que o kit inteiro. Se as mensagens de confirmação evitarem uma falta, ele já se pagou.</p>
+      </div>
+      <div class="box">
+        <ul>
+          <li>Calculadora Agenda que Paga</li>
+          <li>Planilha com Radar de Sumidas e Faltas do Mês</li>
+          <li>Guia com 52 mensagens que agendam</li>
+          <li>Modelo de política de agendamento e sinal</li>
+        </ul>
+        <div class="big">R$ 37</div>
+        <p style="color:#6B5A6E;margin:6px 0 18px">Pagamento único, no Pix ou no cartão. Acesso imediato no e-mail.</p>
+        <a class="cta" style="width:100%" href="#comprar" data-checkout>Quero o kit agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="guar">
+      <div class="seal">7 dias de garantia</div>
+      <div><h3>Garantia de 7 dias, sem perguntas</h3><p style="margin:0">Se você achar que o kit não vale o que pagou, peça o reembolso em até 7 dias depois da compra e o seu dinheiro volta inteiro. Basta um e-mail ou um clique na plataforma de pagamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap narrow">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como eu recebo o kit?</summary><p>Assim que o pagamento é aprovado, você recebe um e-mail com o acesso à área de membros, onde estão a calculadora, a planilha e os PDFs. No Pix a aprovação costuma ser na hora.</p></details>
+    <details><summary>Preciso saber mexer em Excel?</summary><p>Não. A calculadora funciona no navegador do celular, é só preencher os campos. A planilha é opcional para quem prefere ter tudo no Excel ou no Google Planilhas.</p></details>
+    <details><summary>Funciona no celular?</summary><p>Sim. A calculadora foi feita primeiro para o celular. Os PDFs abrem em qualquer leitor e as mensagens são de copiar e colar no WhatsApp.</p></details>
+    <details><summary>Sou iniciante, serve para mim?</summary><p>Serve, e talvez seja quando mais ajuda: começar com o preço certo é muito mais fácil do que corrigir depois.</p></details>
+    <details><summary>Meus dados ficam salvos em algum lugar?</summary><p>Os números que você coloca na calculadora ficam salvos só no seu aparelho. Nada é enviado para nós.</p></details>
+    <details><summary>Tem mensalidade?</summary><p>Não. É um pagamento único de R$ 37 e o acesso é seu.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso integral, sem precisar explicar o motivo.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow" style="text-align:center">
+    <h2>Faça a conta hoje. Mande a primeira mensagem amanhã.</h2>
+    <p style="color:var(--soft)">Calculadora, planilha, 52 mensagens e a política de sinal, por menos do que uma falta.</p>
+    <a class="cta" href="#comprar" data-checkout>Quero o kit por R$ 37</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a><a href="reembolso.html">Política de reembolso</a><a href="mailto:rodrigosordidiniz@gmail.com">Suporte</a>
+    <p>Agenda que Paga. Rodrigo Sordi Diniz. Suporte: rodrigosordidiniz@gmail.com. Os resultados dependem dos números e da dedicação de cada profissional. As estimativas da calculadora não são promessa de faturamento.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="cta" href="#comprar" data-checkout>Quero o kit por R$ 37</a></div>
+
+<script>
+{
+  // Link do checkout da Kiwify: trocar quando o produto estiver criado.
+  const CHECKOUT = "";
+  const q = location.search.replace(/^\?/, "");
+  document.querySelectorAll("[data-checkout]").forEach(a => {
+    if (CHECKOUT) a.href = CHECKOUT + (q ? (CHECKOUT.includes("?") ? "&" : "?") + q : "");
+  });
+  const s = document.getElementById("sticky");
+  const hero = document.querySelector(".hero");
+  const tf = document.getElementById("tf"), tv = document.getElementById("tv");
+  const fmt = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL", maximumFractionDigits:0});
+  const teste = () => {
+    const f = Math.max(0, parseFloat(tf.value) || 0), v = Math.max(0, parseFloat(String(tv.value).replace(",", ".")) || 0);
+    const m = f * v * 4.33;
+    document.getElementById("tres").textContent = fmt(m);
+    document.getElementById("tano").textContent = fmt(m * 12) + " em um ano";
+  };
+  tf.addEventListener("input", teste); tv.addEventListener("input", teste); teste();
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(e => s.classList.toggle("show", !e[0].isIntersecting));
+  io.observe(hero); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Calculadora Agenda que Paga</title>
+<style>
+:root{--bg:#FBF7F4;--ink:#2B1B2E;--soft:#6B5A6E;--line:#E7DDD6;--card:#FFFFFF;--accent:#D9544A;--accent-soft:#FBE6E2;--ok:#3F7A57;--ok-soft:#E3F1E8;--warn:#B7791F;--warn-soft:#FBF0DC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.45}
+header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
+header h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--soft);font-size:14px}
+nav{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav .tabs{display:flex;gap:6px;max-width:760px;margin:0 auto;padding:10px 16px;overflow-x:auto}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 4px}
+.card .hint{color:var(--soft);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+input,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+.row{display:flex;gap:8px;align-items:flex-end}
+.row>div{flex:1}
+.btn{display:inline-block;border:0;background:var(--accent);color:#fff;padding:11px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.small{padding:7px 10px;font-size:13px}
+.x{border:0;background:transparent;color:var(--soft);font-size:20px;cursor:pointer;padding:6px 8px}
+.result{border-radius:14px;padding:16px;margin-bottom:14px}
+.result.main{background:var(--ink);color:#fff}
+.result.main .big{font-size:30px;font-weight:700}
+.result.main .sub{opacity:.8;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:520px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:rgba(255,255,255,.08);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:18px}
+.kpi span{font-size:12px;opacity:.8}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--soft);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px}
+.tag.bad{background:var(--accent-soft);color:var(--accent)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.mid{background:var(--warn-soft);color:var(--warn)}
+.note{background:var(--warn-soft);border-radius:10px;padding:10px 12px;font-size:13px;color:#6b4a12}
+.svc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.svc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.svc .top input{font-weight:600}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:520px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{max-width:760px;margin:0 auto;padding:10px 16px 40px;color:var(--soft);font-size:12px}
+@media print{nav,.noprint{display:none!important}section.tab{display:block!important;page-break-after:always}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Calculadora Agenda que Paga</h1>
+  <p>Seus números ficam salvos só neste aparelho. Nada é enviado para a internet.</p>
+</header>
+<nav><div class="tabs">
+  <button data-tab="custos" class="on">1. Seus custos</button>
+  <button data-tab="precos">2. Preço de cada serviço</button>
+  <button data-tab="reajuste">3. Reajuste sem medo</button>
+  <button data-tab="faltas">4. Quanto custa uma falta</button>
+  <button data-tab="sumidas">5. Clientes sumidas</button>
+  <button data-tab="resumo">6. Seu vazamento</button>
+</div></nav>
+<main>
+
+<!-- 1. CUSTOS -->
+<section class="tab on" id="custos">
+  <div class="card">
+    <h2>Quanto custa manter seu trabalho de pé</h2>
+    <p class="hint">Some tudo que você paga por mês, mesmo que não tenha nenhum atendimento. Se divide o espaço com alguém, coloque só a sua parte.</p>
+    <div id="fixos"></div>
+    <button class="btn ghost small noprint" id="addFixo">+ Adicionar outro custo</button>
+  </div>
+  <div class="card">
+    <h2>Quanto você quer ganhar</h2>
+    <p class="hint">O valor que precisa sobrar para você no fim do mês, como se fosse o seu salário.</p>
+    <div class="grid">
+      <div><label>Seu salário desejado por mês (R$)</label><input type="number" inputmode="decimal" id="prolabore"></div>
+      <div><label>Reserva para férias, 13º e imprevistos (%)</label><input type="number" inputmode="decimal" id="reserva"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Seu tempo de verdade</h2>
+    <p class="hint">Ninguém fica com a agenda 100% cheia. Ocupação é a parte das horas que realmente vira atendimento pago. Se não sabe, comece com 65%.</p>
+    <div class="grid">
+      <div><label>Dias que você atende por mês</label><input type="number" inputmode="numeric" id="dias"></div>
+      <div><label>Horas de atendimento por dia</label><input type="number" inputmode="decimal" id="horas"></div>
+      <div><label>Ocupação real da agenda (%)</label><input type="number" inputmode="decimal" id="ocupacao"></div>
+      <div><label>Taxa média da maquininha ou Pix (%)</label><input type="number" inputmode="decimal" id="taxa"></div>
+    </div>
+  </div>
+  <div class="result main">
+    <div class="sub">Cada hora de atendimento precisa render no mínimo</div>
+    <div class="big" id="r_hora">R$ 0,00</div>
+    <div class="kpis">
+      <div class="kpi"><b id="r_fixos">R$ 0</b><span>custos fixos por mês</span></div>
+      <div class="kpi"><b id="r_meta">R$ 0</b><span>faturamento mínimo por mês</span></div>
+      <div class="kpi"><b id="r_horasprod">0 h</b><span>horas pagas por mês</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PREÇOS -->
+<section class="tab" id="precos">
+  <div class="card">
+    <h2>Preço justo de cada serviço</h2>
+    <p class="hint">Para cada serviço, informe quanto tempo leva (do início à limpeza da mesa), quanto gasta de material, quanto cobra hoje e quantas vezes faz por mês. A margem é o lucro extra acima do seu salário, para crescer e investir.</p>
+    <div class="grid" style="margin-bottom:10px">
+      <div><label>Margem de lucro extra (%)</label><input type="number" inputmode="decimal" id="margem"></div>
+    </div>
+    <div id="servicos"></div>
+    <button class="btn ghost small noprint" id="addSvc">+ Adicionar serviço</button>
+  </div>
+  <div class="card">
+    <h2>Comparação</h2>
+    <p class="hint">Preço mínimo paga suas contas e seu salário, sem lucro. Preço sugerido inclui a margem. Abaixo do mínimo, cada atendimento tira dinheiro do seu bolso.</p>
+    <div style="overflow-x:auto"><table id="tabPrecos"><thead><tr><th>Serviço</th><th class="num">Hoje</th><th class="num">Mínimo</th><th class="num">Sugerido</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="note">Use o preço sugerido como referência, não como ordem. Compare com o que se cobra no seu bairro e com o seu nível de experiência. Se o sugerido ficar muito acima da sua região, o problema costuma estar no tempo do serviço, na ocupação baixa ou nos custos fixos, e a calculadora mostra exatamente onde mexer.</div>
+</section>
+
+<!-- 3. REAJUSTE -->
+<section class="tab" id="reajuste">
+  <div class="card">
+    <h2>Quantas clientes você pode perder e ainda ganhar o mesmo</h2>
+    <p class="hint">O medo de reajustar é perder cliente. Esta conta mostra o tamanho real desse risco: com o preço novo, você precisa de menos atendimentos para tirar o mesmo dinheiro, e ganha horas livres.</p>
+    <div class="grid">
+      <div><label>Serviço</label><select id="rjSvc"></select></div>
+      <div><label>Preço novo (R$)</label><input type="number" inputmode="decimal" id="rjNovo"></div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">O preço novo começa no sugerido. Mude à vontade.</p>
+  </div>
+  <div class="result main">
+    <div class="sub">Você pode perder até</div>
+    <div class="big" id="r_rjPerda">0%</div>
+    <div class="sub" id="r_rjFrase">das clientes desse serviço e continuar ganhando o mesmo</div>
+    <div class="kpis">
+      <div class="kpi"><b id="r_rjHoje">R$ 0</b><span>sobra hoje por atendimento</span></div>
+      <div class="kpi"><b id="r_rjNovoSobra">R$ 0</b><span>sobra com o preço novo</span></div>
+      <div class="kpi"><b id="r_rjExtra">R$ 0</b><span>a mais por mês se ninguém sair</span></div>
+    </div>
+  </div>
+  <div class="note">"Sobra" é o preço menos material e taxa da maquininha. Na prática, a maioria das clientes fiéis fica quando o aumento é avisado com antecedência e explicado com sinceridade. As mensagens prontas para isso estão no capítulo 7 do guia.</div>
+</section>
+
+<!-- 4. FALTAS -->
+<section class="tab" id="faltas">
+  <div class="card">
+    <h2>Quanto as faltas tiram de você</h2>
+    <p class="hint">Conte as clientes que marcaram e não vieram, ou desmarcaram tão em cima que não deu para encaixar ninguém.</p>
+    <div class="grid">
+      <div><label>Faltas por semana (média)</label><input type="number" inputmode="decimal" id="faltasSemana"></div>
+      <div><label>Valor médio de um atendimento (R$)</label><input type="number" inputmode="decimal" id="ticketFalta"></div>
+      <div><label>Faltas por semana que você acha que dá para evitar com confirmação e sinal</label><input type="number" inputmode="decimal" id="faltasEvitaveis"></div>
+    </div>
+  </div>
+  <div class="result main">
+    <div class="sub">As faltas custam por mês</div>
+    <div class="big" id="r_faltaMes">R$ 0,00</div>
+    <div class="kpis">
+      <div class="kpi"><b id="r_faltaAno">R$ 0</b><span>por ano</span></div>
+      <div class="kpi"><b id="r_faltaRec">R$ 0</b><span>por mês que você pode recuperar</span></div>
+      <div class="kpi"><b id="r_faltaHoras">0 h</b><span>de agenda perdidas por mês</span></div>
+    </div>
+  </div>
+  <div class="card"><p class="hint" style="margin:0">Próximo passo: use as mensagens de confirmação (capítulo 2 do guia) e a política de agendamento (capítulo 6). Volte aqui em 30 dias e compare.</p></div>
+</section>
+
+<!-- 5. SUMIDAS -->
+<section class="tab" id="sumidas">
+  <div class="card">
+    <h2>Dinheiro parado na sua lista de contatos</h2>
+    <p class="hint">Clientes que já atendeu e não voltam há mais de 45 dias. Abra seu WhatsApp ou sua agenda e conte por cima.</p>
+    <div class="grid">
+      <div><label>Clientes sem voltar há mais de 45 dias</label><input type="number" inputmode="numeric" id="sumidasQtd"></div>
+      <div><label>Valor médio de um atendimento (R$)</label><input type="number" inputmode="decimal" id="ticketSumida"></div>
+      <div><label>Quantas vezes por ano uma cliente fiel volta</label><input type="number" inputmode="decimal" id="freqAno"></div>
+      <div><label>De cada 10 que você chamar, quantas você acha que voltam</label><input type="number" inputmode="decimal" id="retorno"></div>
+    </div>
+  </div>
+  <div class="result main">
+    <div class="sub">Se essas clientes voltarem, podem render em um ano</div>
+    <div class="big" id="r_sumAno">R$ 0,00</div>
+    <div class="kpis">
+      <div class="kpi"><b id="r_sumVoltam">0</b><span>clientes de volta</span></div>
+      <div class="kpi"><b id="r_sumPrimeira">R$ 0</b><span>só na primeira visita</span></div>
+      <div class="kpi"><b id="r_sumMes">R$ 0</b><span>por mês, em média</span></div>
+    </div>
+  </div>
+  <div class="note">Esse número é uma estimativa feita com os seus palpites, não uma promessa. Para descobrir o seu número real, use o Radar de Sumidas na planilha e as mensagens de reativação do capítulo 4 do guia.</div>
+</section>
+
+<!-- 6. RESUMO -->
+<section class="tab" id="resumo">
+  <div class="card">
+    <h2>Quanto dinheiro escapa por mês</h2>
+    <p class="hint">A soma dos três buracos, com os seus números. Tire um print para comparar daqui a 30 dias.</p>
+    <div class="result main" style="margin-top:6px"><div class="sub">Seu vazamento estimado por mês</div><div class="big" id="r_vaz">R$ 0,00</div><div class="sub" id="r_vazAno"></div></div>
+    <table><tbody id="tabResumo"></tbody></table>
+  </div>
+  <div class="row noprint">
+    <button class="btn" onclick="window.print()">Salvar em PDF</button>
+    <button class="btn ghost" id="reset">Apagar meus dados</button>
+  </div>
+</section>
+</main>
+<footer>Agenda que Paga. Os cálculos são estimativas a partir dos números que você informa e não substituem orientação contábil.</footer>
+
+<script>
+const KEY='agendaquepaga_v1';
+const DEF={
+  fixos:[['Aluguel ou espaço',800],['Energia e água',150],['Internet e celular',120],['DAS do MEI',80],['App de agenda ou sistemas',40],['Transporte',200],['Divulgação',100],['Manutenção e troca de equipamentos',80]],
+  prolabore:3000,reserva:10,dias:22,horas:8,ocupacao:65,taxa:3,margem:15,
+  servicos:[['Pé e mão',90,8,55,40],['Alongamento em gel',150,25,150,10],['Manutenção do alongamento',120,12,110,20]],
+  faltasSemana:3,ticketFalta:70,faltasEvitaveis:2,
+  sumidasQtd:40,ticketSumida:70,freqAno:8,retorno:2
+};
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return Object.assign(JSON.parse(JSON.stringify(DEF)),s)}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const n=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+const brl=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl0=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const $=id=>document.getElementById(id);
+const SIMPLE=['prolabore','reserva','dias','horas','ocupacao','taxa','margem','faltasSemana','ticketFalta','faltasEvitaveis','sumidasQtd','ticketSumida','freqAno','retorno'];
+
+function renderFixos(){
+  const box=$('fixos');box.innerHTML='';
+  S.fixos.forEach((f,i)=>{
+    const d=document.createElement('div');d.className='row';d.style.marginBottom='8px';
+    d.innerHTML=`<div><label>Custo</label><input value="${esc(f[0])}" data-i="${i}" data-k="0"></div><div style="flex:.6"><label>R$ por mês</label><input type="number" inputmode="decimal" value="${f[1]}" data-i="${i}" data-k="1"></div><button class="x noprint" title="Remover" data-del="${i}">×</button>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll('input').forEach(el=>el.addEventListener('input',e=>{const i=+e.target.dataset.i,k=+e.target.dataset.k;S.fixos[i][k]=k?n(e.target.value):e.target.value;calc()}));
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.fixos.splice(+b.dataset.del,1);renderFixos();calc()});
+}
+function renderSvcs(){
+  const box=$('servicos');box.innerHTML='';
+  S.servicos.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='svc';
+    d.innerHTML=`<div class="top"><input value="${esc(s[0])}" data-i="${i}" data-k="0" aria-label="Nome do serviço"><button class="x noprint" data-del="${i}" title="Remover">×</button></div>
+    <div class="grid g4" style="margin-top:8px">
+      <div><label>Minutos</label><input type="number" inputmode="numeric" value="${s[1]}" data-i="${i}" data-k="1"></div>
+      <div><label>Material R$</label><input type="number" inputmode="decimal" value="${s[2]}" data-i="${i}" data-k="2"></div>
+      <div><label>Cobra hoje R$</label><input type="number" inputmode="decimal" value="${s[3]}" data-i="${i}" data-k="3"></div>
+      <div><label>Vezes por mês</label><input type="number" inputmode="numeric" value="${s[4]||0}" data-i="${i}" data-k="4"></div>
+    </div>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll('input').forEach(el=>el.addEventListener('input',e=>{const i=+e.target.dataset.i,k=+e.target.dataset.k;S.servicos[i][k]=k?n(e.target.value):e.target.value;calc()}));
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.servicos.splice(+b.dataset.del,1);renderSvcs();calc()});
+}
+let rjTouched=false;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function core(){
+  const fixos=S.fixos.reduce((a,f)=>a+n(f[1]),0);
+  const pro=n(S.prolabore)*(1+n(S.reserva)/100);
+  const horasProd=n(S.dias)*n(S.horas)*n(S.ocupacao)/100;
+  const custoHora=horasProd>0?(fixos+pro)/horasProd:0;
+  const taxa=n(S.taxa)/100, margem=n(S.margem)/100;
+  const meta=(fixos+pro)/(1-taxa||1);
+  const svcs=S.servicos.map(s=>{
+    const base=custoHora*n(s[1])/60+n(s[2]);
+    const minimo=(1-taxa)>0?base/(1-taxa):0;
+    const sug=(1-taxa-margem)>0?base/(1-taxa-margem):minimo;
+    return {nome:s[0],hoje:n(s[3]),minimo,sug,mat:n(s[2]),qtd:n(s[4])};
+  });
+  return {fixos,horasProd,custoHora,meta,svcs};
+}
+function calc(){
+  SIMPLE.forEach(k=>{S[k]=n($(k).value)});
+  const c=core();
+  $('r_hora').textContent=brl(c.custoHora);
+  $('r_fixos').textContent=brl0(c.fixos);
+  $('r_meta').textContent=brl0(c.meta);
+  $('r_horasprod').textContent=Math.round(c.horasProd)+' h';
+  const tb=document.querySelector('#tabPrecos tbody');tb.innerHTML='';
+  c.svcs.forEach(s=>{
+    let tag;
+    if(s.hoje<s.minimo) tag=`<span class="tag bad">Perde ${brl(s.minimo-s.hoje)} por atendimento</span>`;
+    else if(s.hoje<s.sug) tag=`<span class="tag mid">Paga as contas, sem lucro extra</span>`;
+    else tag=`<span class="tag ok">Saudável</span>`;
+    tb.insertAdjacentHTML('beforeend',`<tr><td>${esc(s.nome)}</td><td class="num">${brl(s.hoje)}</td><td class="num">${brl(s.minimo)}</td><td class="num"><b>${brl(s.sug)}</b></td><td>${tag}</td></tr>`);
+  });
+  const sem=4.33;
+  const fMes=n(S.faltasSemana)*n(S.ticketFalta)*sem;
+  const fRec=Math.min(n(S.faltasEvitaveis),n(S.faltasSemana))*n(S.ticketFalta)*sem;
+  const durMedia=S.servicos.length?S.servicos.reduce((a,s)=>a+n(s[1]),0)/S.servicos.length:60;
+  $('r_faltaMes').textContent=brl(fMes);
+  $('r_faltaAno').textContent=brl0(fMes*12);
+  $('r_faltaRec').textContent=brl0(fRec);
+  $('r_faltaHoras').textContent=Math.round(n(S.faltasSemana)*sem*durMedia/60)+' h';
+  const voltam=Math.round(n(S.sumidasQtd)*Math.min(n(S.retorno),10)/10);
+  const ano=voltam*n(S.ticketSumida)*n(S.freqAno);
+  $('r_sumVoltam').textContent=voltam;
+  $('r_sumPrimeira').textContent=brl0(voltam*n(S.ticketSumida));
+  $('r_sumAno').textContent=brl(ano);
+  $('r_sumMes').textContent=brl0(ano/12);
+  // reajuste
+  const sel=$('rjSvc'); const prev=sel.value;
+  sel.innerHTML=c.svcs.map((s,i)=>`<option value="${i}">${esc(s.nome)}</option>`).join('');
+  if(prev!==''&&+prev<c.svcs.length) sel.value=prev;
+  const rs=c.svcs[+sel.value||0];
+  if(rs){
+    if(!rjTouched) $('rjNovo').value=Math.ceil(rs.sug);
+    const tx=n(S.taxa)/100, novo=n($('rjNovo').value);
+    const sobraHoje=rs.hoje*(1-tx)-rs.mat, sobraNovo=novo*(1-tx)-rs.mat;
+    let perda=0; if(sobraNovo>0&&sobraHoje>0&&sobraNovo>sobraHoje) perda=1-sobraHoje/sobraNovo;
+    $('r_rjPerda').textContent=Math.floor(perda*100)+'%';
+    $('r_rjFrase').textContent=rs.qtd>0?`das clientes de ${rs.nome}, ou ${Math.floor(rs.qtd*perda)} de ${rs.qtd} atendimentos por mês, e continuar ganhando o mesmo`:'das clientes desse serviço e continuar ganhando o mesmo';
+    $('r_rjHoje').textContent=brl(sobraHoje);
+    $('r_rjNovoSobra').textContent=brl(sobraNovo);
+    $('r_rjExtra').textContent=brl0(Math.max(0,(sobraNovo-sobraHoje)*rs.qtd));
+  }
+  const gapPreco=c.svcs.reduce((a,s)=>a+Math.max(0,s.sug-s.hoje)*s.qtd,0);
+  const vaz=gapPreco+fRec+ano/12;
+  $('r_vaz').textContent=brl(vaz);
+  $('r_vazAno').textContent='Em um ano: '+brl0(vaz*12)+'. Preço '+brl0(gapPreco)+' + faltas evitáveis '+brl0(fRec)+' + sumidas '+brl0(ano/12)+' por mês.';
+  const perdaPreco=c.svcs.filter(s=>s.hoje<s.minimo);
+  const rows=[
+    ['Diferença para o preço sugerido, por mês',brl0(gapPreco)],
+    ['Custo mínimo da sua hora',brl(c.custoHora)],
+    ['Faturamento mínimo por mês',brl0(c.meta)],
+    ['Serviços abaixo do preço mínimo',perdaPreco.length?perdaPreco.map(s=>esc(s.nome)).join(', '):'Nenhum'],
+    ['Custo das faltas por mês',brl0(fMes)],
+    ['Faltas que dá para recuperar por mês',brl0(fRec)],
+    ['Potencial das clientes sumidas em 12 meses',brl0(ano)]
+  ];
+  $('tabResumo').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num"><b>${r[1]}</b></td></tr>`).join('');
+  save();
+}
+function bind(){
+  SIMPLE.forEach(k=>{$(k).value=S[k];$(k).addEventListener('input',calc)});
+  $('addFixo').onclick=()=>{S.fixos.push(['Novo custo',0]);renderFixos();calc()};
+  $('addSvc').onclick=()=>{S.servicos.push(['Novo serviço',60,5,0,0]);renderSvcs();calc()};
+  $('rjSvc').addEventListener('change',()=>{rjTouched=false;calc()});
+  $('rjNovo').addEventListener('input',()=>{rjTouched=true;calc()});
+  $('reset').onclick=()=>{if(confirm('Apagar todos os seus números e voltar ao exemplo?')){localStorage.removeItem(KEY);S=load();SIMPLE.forEach(k=>$(k).value=S[k]);renderFixos();renderSvcs();calc()}};
+  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+}
+renderFixos();renderSvcs();bind();calc();
+</script>
+</body>
+</html>
